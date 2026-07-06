@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Manager Dashboard
+{% endblock %}
+
+{% block page_title %}
+Manager Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow stats-card">
+
+            <div class="card-body">
+
+                <h6>Total Teachers</h6>
+
+                <h2>{{ teacher_count }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow stats-card">
+
+            <div class="card-body">
+
+                <h6>Active Teachers</h6>
+
+                <h2>{{ active_teacher_count }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow stats-card">
+
+            <div class="card-body">
+
+                <h6>Total MCQs</h6>
+
+                <h2>{{ mcq_count }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        Quick Actions
+
+    </div>
+
+    <div class="card-body">
+
+        <a href="{% url 'create_teacher' %}"
+           class="btn btn-theme">
+
+            Create Teacher
+
+        </a>
+
+        <a href="{% url 'teacher_list' %}"
+           class="btn btn-secondary">
+
+            View Teachers
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

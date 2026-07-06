@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2 class="page-header">
+        Teachers
+    </h2>
+
+    <a href="{% url 'create_teacher' %}"
+       class="btn btn-theme">
+        Add Teacher
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Daily Limit</th>
+                    <th>Used Today</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for teacher in teachers %}
+
+                <tr>
+
+                    <td>{{ teacher.user.username }}</td>
+
+                    <td>{{ teacher.user.email }}</td>
+
+                    <td>{{ teacher.daily_limit }}</td>
+
+                    <td>{{ teacher.uploads_used_today }}</td>
+
+                    <td>
+
+                        {% if teacher.is_active %}
+
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'toggle_teacher_status' teacher.id %}"
+                           class="btn btn-sm btn-warning">
+
+                            {% if teacher.is_active%}
+                            Deactivate
+                            {% else %}
+                            Activate
+                            {% endif %}
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

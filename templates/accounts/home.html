@@ -1,0 +1,26 @@
+{% extends 'public_base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1 class="page-header">
+        MCQ Generation Portal
+    </h1>
+
+    <p class="lead">
+        Generate high quality MCQs from PDF Notes
+    </p>
+
+    <a href="{% url 'login' %}"
+       class="btn btn-theme btn-lg">
+        Login
+    </a>
+
+</div>
+
+{% endblock %}

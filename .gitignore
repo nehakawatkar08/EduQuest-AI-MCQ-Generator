@@ -1,0 +1,54 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Environment Variables
+.env
+.env.*
+
+# Python Cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Media Files
+media/
+
+# Uploaded PDFs (Optional)
+# Uncomment if these are only test files
+# pdfs/
+
+# IDE Files
+.vscode/
+.idea/
+
+# VS Code Local History
+.history/
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Python Build Files
+build/
+dist/
+*.egg-info/
+
+# Pytest
+.pytest_cache/
+
+# Coverage Reports
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teacher Dashboard
+{% endblock %}
+
+{% block page_title %}
+Teacher Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h6>Daily Upload Limit</h6>
+
+                <h2>{{ profile.daily_limit }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h6>Uploads Used</h6>
+
+                <h2>{{ profile.uploads_used_today }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h6>Remaining Uploads</h6>
+
+                <h2>{{ remaining_uploads }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        Quick Actions
+
+    </div>
+
+    <div class="card-body">
+
+        <a href="{% url 'upload_pdf' %}"
+           class="btn btn-theme">
+
+            Upload PDF
+
+        </a>
+
+        <a href="{% url 'upload_history' %}"
+           class="btn btn-secondary">
+
+            View Generated MCQs
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        Account Status
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            Status:
+            {% if profile.is_active %}
+                <span class="badge bg-success">Active</span>
+            {% else %}
+                <span class="badge bg-danger">Inactive</span>
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

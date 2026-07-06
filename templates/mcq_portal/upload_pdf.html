@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block page_title %}
+Upload PDF
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        Upload Notes PDF
+    </div>
+
+    <div class="card-body">
+
+        <form method="post"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn btn-theme">
+                Upload
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

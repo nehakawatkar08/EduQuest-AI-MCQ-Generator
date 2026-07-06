@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block page_title %}
+Generated MCQs
+{% endblock %}
+
+{% block content %}
+<a href="{% url 'download_question_paper' pdf.id %}"
+   class="btn btn-success btn-sm m-3">
+
+    Download Question PDF
+
+</a>
+
+<a href="{% url 'download_answer_key' pdf.id %}"
+   class="btn btn-warning btn-sm m-3">
+
+    Download Answer Key
+
+</a>
+
+{% for mcq in mcqs %}
+
+<div class="card shadow mb-3">
+
+    <div class="card-body">
+
+        <h5>
+            Q{{ forloop.counter }}.
+            {{ mcq.question }}
+        </h5>
+
+        <p>A. {{ mcq.option_a }}</p>
+
+        <p>B. {{ mcq.option_b }}</p>
+
+        <p>C. {{ mcq.option_c }}</p>
+
+        <p>D. {{ mcq.option_d }}</p>
+
+        <span class="badge bg-success">
+            Answer:
+            {{ mcq.correct_answer }}
+        </span>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
